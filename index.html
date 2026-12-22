@@ -249,7 +249,11 @@
       padding: 12px;
       border: 1px solid transparent;
       border-radius: 12px;
+      background: transparent;
+      color: inherit;
       cursor: pointer;
+      font: inherit;
+      text-align: left;
       transition: background .15s ease, border .15s ease;
     }
 
@@ -351,6 +355,34 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
+    }
+
+    .launch-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .launch-stat {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #f8fafc;
+    }
+
+    .launch-stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .launch-stat span { color: var(--muted); font-size: 11px; }
+
+    .ratio-note {
+      margin: 11px 0 0;
+      color: var(--muted);
+      font-size: 12px;
       align-items: stretch;
     }
 
@@ -448,6 +480,26 @@
       border-color: #cde5df;
       background: linear-gradient(125deg, #f0faf7, #fff 72%);
     }
+
+    .recommendation-action {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .recommendation-button {
+      padding: 11px 17px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 750;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .recommendation-button:hover { background: #244b75; }
+    .recommendation-button:active { transform: translateY(1px); }
+
     .recommendation h2 { color: #155e50; }
     .recommendation-copy { max-width: 800px; color: #365650; }
     .recommendation-points {
@@ -495,6 +547,7 @@
       .kpi-value { font-size: 24px; }
       .month-chart { gap: 4px; }
       .month-column { padding: 8px 5px; }
+      .launch-summary { grid-template-columns: 1fr; gap: 7px; }
       .bar-row { grid-template-columns: 31px minmax(0, 1fr) 23px; gap: 4px; font-size: 10px; }
       .insight-strip { grid-template-columns: 1fr; }
       .insight + .insight { border-top: 1px solid var(--line); border-left: 0; }
@@ -570,6 +623,12 @@
         </span>
       </div>
       <div class="month-chart" id="month-chart" aria-label="График количества контактов по месяцам"></div>
+      <div class="launch-summary" aria-label="Поток во время запусков">
+        <div class="launch-stat"><strong>420</strong><span>новых контактов в день в среднем во время запуска</span></div>
+        <div class="launch-stat"><strong>690</strong><span>максимальный поток контактов за день</span></div>
+        <div class="launch-stat"><strong>86</strong><span>максимум горячих заявок за день</span></div>
+      </div>
+      <p class="ratio-note">В августе на одну горячую заявку приходилось примерно 9,8 новых тёплых контакта.</p>
     </section>
 
     <section class="card section" aria-labelledby="timing-title">
@@ -679,10 +738,16 @@
       </div>
     </section>
 
-    <section class="card section recommendation" aria-labelledby="recommendation-title">
+    <div class="recommendation-action">
+      <button class="recommendation-button" id="recommendation-button" type="button" aria-expanded="false" aria-controls="recommendation">
+        Показать рекомендацию
+      </button>
+    </div>
+
+    <section class="card section recommendation" id="recommendation" aria-labelledby="recommendation-title" hidden>
       <p class="eyebrow">Управленческий вывод</p>
       <h2 id="recommendation-title">Переходить к собственной команде — поэтапно</h2>
-      <p class="recommendation-copy">Расчётная потребность — около 7 менеджеров в ежедневной смене, или 10 человек при графике 5/2. С учётом вечернего потока и пиков разумно планировать основной штат примерно 10–12 человек, но сначала проверить модель на пилоте.</p>
+        <p class="recommendation-copy">Расчётная потребность — около 7 менеджеров в ежедневной смене, или 10 человек при графике 5/2. Данных о стоимости и сравнительной эффективности команд нет, поэтому решение о полном переходе нельзя обосновать только этой таблицей. Разумный следующий шаг — пилот собственной вечерней команды, сохранив подрядчика на пиковые дни.</p>
       <ul class="recommendation-points">
         <li><strong>Сформировать ядро</strong>Запустить собственную команду с покрытием вечернего окна 18:30–22:30.</li>
         <li><strong>Оставить гибкость</strong>На время пилота сохранить подрядчика для двухдневных пиков и подмен.</li>
@@ -806,6 +871,14 @@
       button.addEventListener("click", () => renderFunnel(button.dataset.funnel));
     });
     document.getElementById("manager-count").addEventListener("input", updateStaffing);
+    const recommendationButton = document.getElementById("recommendation-button");
+    const recommendation = document.getElementById("recommendation");
+    recommendationButton.addEventListener("click", () => {
+      const show = recommendation.hidden;
+      recommendation.hidden = !show;
+      recommendationButton.setAttribute("aria-expanded", String(show));
+      recommendationButton.textContent = show ? "Скрыть рекомендацию" : "Показать рекомендацию";
+    });
     updateStaffing();
   </script>
 </body>
